@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitti Laophanuphong | NOC Officer & Network Support Portfolio</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --border: #334155;
+            --code-bg: #020617;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Navigation */
+        header {
+            background-color: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 70px 0 50px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success);
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero h2 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            max-width: 750px;
+            margin-bottom: 28px;
+            font-size: 1.05rem;
+        }
+
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 50px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .skill-card h3 {
+            color: var(--accent);
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .skill-card ul li {
+            margin-bottom: 6px;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .skill-card ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Case Studies */
+        .case-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 24px;
+        }
+
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .case-title {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .case-tag {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .case-step {
+            margin-bottom: 12px;
+        }
+
+        .case-step strong {
+            color: var(--text-primary);
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .case-step p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 14px;
+            overflow-x: auto;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.85rem;
+            color: #38bdf8;
+            margin-top: 8px;
+        }
+
+        /* RCA Sample Box */
+        .rca-box {
+            background: var(--code-bg);
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            padding: 20px;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .rca-box p {
+            margin-bottom: 8px;
+        }
+
+        .rca-box strong {
+            color: var(--text-primary);
+        }
+
+        /* Timeline / Experience */
+        .timeline-item {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 2px solid var(--border);
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: absolute;
+            left: -6px;
+            top: 6px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .role-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .company-name {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .date-range {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        .timeline-item ul {
+            margin-left: 18px;
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+        }
+
+        .timeline-item ul li {
+            margin-bottom: 4px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">KITTI.NOC // PORTFOLIO</div>
+                <div class="nav-links">
+                    <a href="#skills">Skills</a>
+                    <a href="#cases">Case Studies</a>
+                    <a href="#rca">RCA Sample</a>
+                    <a href="#experience">Experience</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="status-badge">
+                <span class="status-dot"></span> Open to Opportunities (IT / Network / NOC)
+            </div>
+            <h1>Kitti Laophanuphong</h1>
+            <h2>NOC Officer & Network Support Specialist (13+ Years Experience)</h2>
+            <p>
+                Experienced Network Operations Center (NOC) Specialist skilled in multi-carrier network monitoring, 
+                incident lifecycle management, and cross-functional troubleshooting. Hands-on experience diagnosing 
+                link outages, verifying 4G/LTE failover, and coordinating seamlessly with enterprise clients, ISPs, 
+                and on-site field engineers.
+            </p>
+            <div class="contact-bar">
+                <span class="contact-item">📍 Mueang Nonthaburi, Nonthaburi 11000</span>
+                <a href="tel:0805513669" class="contact-item">📞 080-551-3669</a>
+                <a href="mailto:so_good1991@hotmail.com" class="contact-item">✉️ so_good1991@hotmail.com</a>
+            </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section id="skills">
+            <h2 class="section-title">Core Technical Skills & Devices</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Routing & Switching</h3>
+                    <ul>
+                        <li>MikroTik (RouterOS CLI & Diagnostics)</li>
+                        <li>Cisco (IOS Configuration & Checks)</li>
+                        <li>TP-Link (Router, Switch & AP Setup)</li>
+                        <li>VLAN, Static Routing, TCP/IP, DNS, DHCP</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Cloud & Firewall</h3>
+                    <ul>
+                        <li>Cisco Meraki (Cloud Dashboard Monitoring, AP/Switch Alert Analysis)</li>
+                        <li>FortiGate Firewall (Basic Admin, Interface & Connectivity Checks)</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>NOC Operations</h3>
+                    <ul>
+                        <li>Multi-ISP Circuit Monitoring</li>
+                        <li>4G/LTE Backup Failover Verification</li>
+                        <li>Incident & SLA Management</li>
+                        <li>Root Cause Analysis (RCA) Reporting</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Diagnostic Tools</h3>
+                    <ul>
+                        <li>Ping, Traceroute, Nslookup</li>
+                        <li>CLI Packet & Route Verification</li>
+                        <li>Field Engineer & ISP Escalation</li>
+                        <li>CCNA R&S & Basic Cyber Security Trained</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Incident Case Studies -->
+        <section id="cases">
+            <h2 class="section-title">Troubleshooting Case Studies (Sanitized)</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.92rem;">
+                *Note: All IP addresses, device hostnames, and client identifiers below are anonymized for security and confidentiality.
+            </p>
+
+            <!-- Case 1 -->
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-title">Case 01: Enterprise Fiber Cut & 4G/LTE Failover Verification</div>
+                    <span class="case-tag">Incident Response & Multi-ISP</span>
+                </div>
+                <div class="case-step">
+                    <strong>1. Symptom:</strong>
+                    <p>Monitoring alert triggered for primary leased line down at a retail branch (Client-A). Inbound customer call reported POS terminal disconnection.</p>
+                </div>
+                <div class="case-step">
+                    <strong>2. Diagnostics & Verification:</strong>
+                    <p>Verified WAN interface status on edge router and checked 4G backup interface. Confirmed primary ISP gateway unreachable while cellular backup automatically took over routing.</p>
+<pre># Example CLI Verification (Anonymized)
+> ping 203.0.113.1 count=5          # Primary ISP Gateway -> Timeout
+> ping 198.51.100.1 count=5         # Backup 4G Gateway -> 0% Packet Loss (38ms)
+> ip route print where active=yes   # Confirmed 4G default route active</pre>
+                </div>
+                <div class="case-step">
+                    <strong>3. Resolution:</strong>
+                    <p>Reassured client that branch operations could continue via 4G backup. Opened high-priority ticket with ISP, tracked fiber splicing ETA, and verified primary circuit restoration within SLA.</p>
+                </div>
+            </div>
+
+            <!-- Case 2 -->
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-title">Case 02: Asymmetric Routing & Firewall Traceroute Diagnostics</div>
+                    <span class="case-tag">FortiGate & Routing</span>
+                </div>
+                <div class="case-step">
+                    <strong>1. Symptom:</strong>
+                    <p>Branch users reported intermittent timeouts accessing an external cloud application despite stable local internet speed.</p>
+                </div>
+                <div class="case-step">
+                    <strong>2. Diagnostics & Verification:</strong>
+                    <p>Performed source-specific traceroute diagnostics from the FortiGate firewall to isolate hop latency and verify return path behavior.</p>
+<pre># FortiGate CLI Diagnostic Steps
+FG-BRANCH # execute traceroute-options source 192.0.2.10
+FG-BRANCH # execute traceroute 203.0.113.50
+FG-BRANCH # execute traceroute-options source ""   # Reset source option post-test</pre>
+                </div>
+                <div class="case-step">
+                    <strong>3. Resolution:</strong>
+                    <p>Identified upstream ISP routing loop at hop 6. Escalated traceroute logs to ISP carrier engineering team, resulting in route optimization and full service recovery.</p>
+                </div>
+            </div>
+
+            <!-- Case 3 -->
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-title">Case 03: Layer-2 Loop & Wireless Alert Analysis via Cloud Dashboard</div>
+                    <span class="case-tag">Cisco Meraki & Switching</span>
+                </div>
+                <div class="case-step">
+                    <strong>1. Symptom:</strong>
+                    <p>Received automated "Multiple BPDU / Port Disconnected" alerts on an access switch alongside wireless client disconnect logs.</p>
+                </div>
+                <div class="case-step">
+                    <strong>2. Diagnostics & Verification:</strong>
+                    <p>Inspected Cisco Meraki Cloud Dashboard event logs and port status. Identified a specific downlink port flapping due to an unauthorized unmanaged hub connected on-site.</p>
+                </div>
+                <div class="case-step">
+                    <strong>3. Resolution:</strong>
+                    <p>Guided on-site staff to isolate and unplug the looping cable on the identified switch port, immediately stabilizing STP topology and wireless connectivity.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RCA Sample -->
+        <section id="rca">
+            <h2 class="section-title">Sample Incident Communication / RCA Template</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 0.92rem;">
+                Standardized incident reporting format used to update enterprise stakeholders clearly and concisely:
+            </p>
+            <div class="rca-box">
+                <p><strong>Subject:</strong> [RESOLVED] Incident Update & RCA – Branch Network Outage (Ticket #INC-2026-XXXX)</p>
+                <p><strong>Incident Summary:</strong> Primary fiber optic link experienced service interruption from 09:30 to 12:00 (Duration: 2 hrs 30 mins).</p>
+                <p><strong>Business Impact:</strong> Zero critical downtime; branch traffic automatically failed over to the 4G/LTE backup circuit.</p>
+                <p><strong>Root Cause:</strong> Physical fiber optic cable cut caused by third-party road construction near the local distribution node.</p>
+                <p><strong>Corrective Action:</strong> ISP field engineering team completed fiber core splicing and signal power verification (Rx: -18.5 dBm). Primary circuit restored and verified stable.</p>
+            </div>
+        </section>
+
+        <!-- Work Experience & Education -->
+        <section id="experience">
+            <h2 class="section-title">Work Experience & Education</h2>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <span class="role-title">NOC Officer</span> — <span class="company-name">1-to-All Co., Ltd.</span>
+                    </div>
+                    <span class="date-range">January 2024 – Present</span>
+                </div>
+                <ul>
+                    <li>Monitor enterprise network infrastructure, manage inbound escalations, and ensure SLA compliance.</li>
+                    <li>Diagnose multi-ISP link outages, verify 4G/LTE failover, and coordinate with ISP engineers and on-site technicians.</li>
+                    <li>Perform CLI/dashboard diagnostics on MikroTik, Cisco, TP-Link, Cisco Meraki, and basic FortiGate firewall checks.</li>
+                    <li>Draft client incident status updates and Root Cause Analysis (RCA) reports.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <span class="role-title">NOC Officer</span> — <span class="company-name">Jasmine International Public Company Limited</span>
+                    </div>
+                    <span class="date-range">January 2023 – December 2023</span>
+                </div>
+                <ul>
+                    <li>Monitored core network alerts and responded promptly to service disruptions to maximize uptime.</li>
+                    <li>Collaborated with cross-functional engineering teams during network upgrades and troubleshooting.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <span class="role-title">NOC Officer</span> — <span class="company-name">Triple T Broadband Public Company Limited</span>
+                    </div>
+                    <span class="date-range">October 2013 – January 2023</span>
+                </div>
+                <ul>
+                    <li>Supervised broadband network operations, detecting and troubleshooting link failures and routing issues.</li>
+                    <li>Participated in RCA for major incidents and coordinated maintenance with field engineering teams.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <span class="role-title">Call Center Officer / Customer Service Officer</span> — <span class="company-name">Triple T Broadband & Jasmine International</span>
+                    </div>
+                    <span class="date-range">April 2013 – October 2013</span>
+                </div>
+                <ul>
+                    <li>Provided front-line technical support, logged incident tickets, and escalated complex faults to NOC teams.</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 30px; padding: 20px; background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border);">
+                <h3 style="color: var(--accent); margin-bottom: 10px; font-size: 1.1rem;">Education & Certifications</h3>
+                <p style="color: var(--text-primary); font-weight: 600;">Bachelor of Science (B.Sc.) in Information Technology</p>
+                <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 12px;">Suan Sunandha Rajabhat University | Graduated: 2012 (2555)</p>
+                <ul style="margin-left: 18px; color: var(--text-secondary); font-size: 0.92rem;">
+                    <li><strong>CCNA Routing and Switching</strong> — Jasmine Building Computer Training Center (July 2022)</li>
+                    <li><strong>Basic Cyber Security 1</strong> — Online Course (March 2022)</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kitti Laophanuphong — Network Operations & Technical Support Portfolio</p>
+        </div>
+    </footer>
+
+</body>
+</html>
